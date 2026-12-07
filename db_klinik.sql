@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: Nov 12, 2026 at 07:32 AM
+-- Host: 127.0.0.1
+-- Generation Time: Dec 06, 2026 at 07:12 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -40,7 +40,19 @@ CREATE TABLE `detail_transaksi` (
 INSERT INTO `detail_transaksi` (`no_nota`, `id_tindakan`, `jumlah`) VALUES
 (1, 'T-001', 1),
 (1, 'T-003', 1),
-(2, 'T-001', 1);
+(2, 'T-001', 1),
+(3, 'T-001', 1),
+(3, 'T-002', 1),
+(4, 'T-001', 1),
+(4, 'T-004', 1),
+(5, 'T-001', 1),
+(5, 'T-002', 1),
+(5, 'T-003', 1),
+(6, 'T-002', 1),
+(6, 'T-003', 1),
+(7, 'T-002', 1),
+(8, 'T-004', 1),
+(9, 'T-001', 1);
 
 -- --------------------------------------------------------
 
@@ -78,7 +90,7 @@ INSERT INTO `pasien` (`id_pasien`, `nama_pasien`, `jenis_pasien`, `no_bpjs`, `no
 CREATE TABLE `rekam_medis` (
   `id_pasien` varchar(10) NOT NULL,
   `golongan_darah` varchar(3) DEFAULT NULL,
-  `riwayat_alergi` text DEFAULT NULL
+  `riwayat_alergi` text NOT NULL DEFAULT 'TIDAK ADA'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -87,9 +99,12 @@ CREATE TABLE `rekam_medis` (
 
 INSERT INTO `rekam_medis` (`id_pasien`, `golongan_darah`, `riwayat_alergi`) VALUES
 ('P-001', 'O', 'Alergi Ikan'),
-('P-002', 'A', 'Tidak Ada'),
+('P-002', 'A', 'TIDAK ADA'),
 ('P-003', 'B', 'Alergi Bulu'),
-('P-004', 'A', 'Tidak Ada');
+('P-004', 'A', 'TIDAK ADA'),
+('P-005', 'AB', 'TIDAK ADA'),
+('P-006', 'A', 'TIDAK ADA'),
+('P-007', 'A', 'TIDAK ADA');
 
 -- --------------------------------------------------------
 
@@ -133,14 +148,15 @@ CREATE TABLE `transaksi` (
 --
 
 INSERT INTO `transaksi` (`no_nota`, `id_pasien`, `biaya_tindakan`, `biaya_obat`, `total_bayar`, `tgl_transaksi`) VALUES
-(1, 'P-001', 200000.00, 120000.00, 200000.00, '2026-11-02 09:06:23'),
-(2, 'P-001', 58000.00, 15000.00, 58000.00, '2026-11-02 10:01:10'),
-(3, 'P-003', 120000.00, 50000.00, 136000.00, '2026-11-02 10:12:21'),
-(4, 'P-005', 120000.00, 10000.00, 130000.00, '2026-11-06 14:30:01'),
-(6, 'P-006', 200000.00, 50000.00, 250000.00, '2026-11-06 14:47:14'),
-(7, 'P-007', 120000.00, 30000.00, 150000.00, '2026-11-10 07:19:14'),
-(8, 'P-003', 150000.00, 50000.00, 160000.00, '2026-11-10 07:20:34'),
-(9, 'P-002', 0.00, 0.00, 0.00, '2026-11-12 01:34:43');
+(1, 'P-001', 90000.00, 120000.00, 90000.00, '2026-11-02 09:06:23'),
+(2, 'P-001', 50000.00, 15000.00, 50000.00, '2026-11-02 10:01:10'),
+(3, 'P-003', 150000.00, 50000.00, 160000.00, '2026-11-02 10:12:21'),
+(4, 'P-005', 115000.00, 10000.00, 125000.00, '2026-11-06 14:30:01'),
+(5, 'P-006', 190000.00, 50000.00, 240000.00, '2026-11-06 14:47:14'),
+(6, 'P-007', 140000.00, 30000.00, 170000.00, '2026-11-10 07:19:14'),
+(7, 'P-003', 100000.00, 50000.00, 120000.00, '2026-11-10 07:20:34'),
+(8, 'P-004', 65000.00, 20000.00, 68000.00, '2026-12-06 22:57:42'),
+(9, 'P-002', 50000.00, 30000.00, 50000.00, '2026-12-06 23:14:48');
 
 --
 -- Indexes for dumped tables
